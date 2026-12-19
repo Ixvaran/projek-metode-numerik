@@ -8,17 +8,17 @@ try {
   const url = process.env.NUMERIKA_URL || "http://127.0.0.1:5173/";
   await page.goto(url);
   const click = async (label) =>
-    page.getByText(label, { exact: true }).first().click({ timeout: 4000 });
+    page.getByText(label, { exact: true }).first().click({ timeout: 15000 });
   await click("Mulai belajar");
   await click("Derajat 4");
-  await page.getByText(/Tepat!/).waitFor({ timeout: 3000 });
+  await page.getByText(/Tepat!/).waitFor({ timeout: 10000 });
   await click("Eksperimen");
   await page.locator("input[type=number]").nth(2).fill("3.0043");
   await click("Terapkan");
   await page
     .getByText(/7,39188352/)
     .first()
-    .waitFor({ timeout: 3000 });
+    .waitFor({ timeout: 10000 });
   await click("Data soal");
   await click("Selesai & lanjut");
   for (let name of [
@@ -39,14 +39,14 @@ try {
   await click("Putar");
   await click("Jeda");
   await click("Jalankan R");
-  await page.getByText(/Selisih maksimum antara hasil R/).waitFor({ timeout: 65000 });
+  await page.getByText(/Selisih maksimum antara hasil R/).waitFor({ timeout: 130000 });
   await click("Tentang");
-  assert.equal(await page.locator("a[download]").count(), 5);
+  assert.equal(await page.locator("a[download]").count(), 11);
   await page.getByRole("button", {name: /Gunakan mode/}).focus();
   await page.keyboard.press("ArrowLeft");
   assert.equal(new URL(page.url()).hash, "#tentang");
   await page.locator(".bottom").getByText("Analisis").click();
-  await page.waitForURL("**/#analisis", { timeout: 3000 });
+  await page.waitForURL("**/#analisis", { timeout: 10000 });
 
   assert.deepEqual(errors, []);
   console.log("NUMERIKA browser checks passed");

@@ -18,6 +18,7 @@ try {
       "interpolasi",
       "diferensiasi",
       "lab",
+      "kalkulator",
       "analisis",
       "tentang",
     ]) {

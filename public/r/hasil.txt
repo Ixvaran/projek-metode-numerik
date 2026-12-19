@@ -1,15 +1,15 @@
 ══════════════════════════════════════════════════════════════════════════════════════════
                              TUGAS PROYEK  -  METODE NUMERIK                              
              Implementasi Interpolasi dan Diferensiasi Numerik Menggunakan R              
-                                     Kelas A/B/C/D/E                                      
+                             Kelompok 4 · Kelas Statistika B
+  Dosen pengampu: Dr. Abdul Hoyyi, S.Si., M.Si.
 ══════════════════════════════════════════════════════════════════════════════════════════
   Disusun oleh :
-    1. Nama Ketua ................. NIM ..............
-    2. Nama Anggota 2 ............. NIM ..............
-    3. Nama Anggota 3 ............. NIM ..............
-    4. Nama Anggota 4 ............. NIM ..............
-    5. Nama Anggota 5 ............. NIM ..............
-    6. Nama Anggota 6 ............. NIM ..............
+    1. Virziankha Merdeka Darwanto
+    2. Sam Alinskie
+    3. Nadhif Nuril Fajrin
+    4. Nabilatuz Zahra
+    5. Muhammad Farhan Fauzul Adzim
   Departemen Statistika - FSM - Universitas Diponegoro - Semarang 2026
   Dijalankan   : 19-12-2026  11:51:37
 

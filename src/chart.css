@@ -1,0 +1,68 @@
+.calc-chart {
+  margin: 0;
+  min-width: 0;
+}
+.calc-chart figcaption {
+  font-weight: 750;
+  line-height: 1.5;
+}
+.calc-chart svg {
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.calc-chart svg text {
+  fill: var(--muted);
+  font:
+    11px "Plus Jakarta Sans Variable",
+    sans-serif;
+}
+.calc-chart label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.calc-chart input[type="range"] {
+  min-width: 90px;
+  flex: 1;
+  cursor: pointer;
+  margin: 0;
+}
+.calc-chart .calc-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 6px;
+  margin: 14px 0;
+}
+.calc-chart .calc-key button {
+  padding: 9px;
+  justify-content: flex-start;
+  font-size: 0.78rem;
+  background: transparent;
+  text-align: left;
+  line-height: 1.45;
+  border-color: var(--edge);
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.calc-chart .calc-key button:hover {
+  border-color: var(--outline);
+}
+.calc-chart .calc-key button[aria-pressed="false"] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.calc-chart .calc-key strong {
+  margin-left: auto;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.calc-chart small {
+  color: var(--muted);
+  line-height: 1.6;
+}

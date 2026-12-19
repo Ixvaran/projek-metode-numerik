@@ -18,11 +18,11 @@ Tugas kuliah Metode Numerik (Statistika Undip, batas kumpul **21 Des 2026**): in
 | Produksi | https://numerika-statistika.vercel.app (proyek Vercel `numerika`, tim `ixvaran-s-projects`) |
 | Deploy | Otomatis tiap push ke `main` |
 | Build dan `npm test` | Lolos |
-| Tes browser | `tests/browser.mjs` lolos. `tests/theme.mjs` selesai tanpa error tapi hasilnya tidak dibaca teliti. |
+| Tes browser | Jalankan tests/browser.mjs, tests/theme.mjs dan tests/calculator.mjs dengan server lokal aktif. |
 
 ## Stack
 
-React 19 + TypeScript + Vite, KaTeX, WebR (dimuat dari CDN saat tombol "Jalankan R" ditekan), GSAP + ScrollTrigger, Lenis. Navigasi lewat hash (`#beranda`, `#data`, `#interpolasi`, `#diferensiasi`, `#lab`, `#analisis`, `#tentang`), tanpa router.
+React 19 + TypeScript + Vite, KaTeX, WebR (dimuat dari CDN saat menekan "Hitung" atau "Jalankan R"), GSAP + ScrollTrigger, Lenis. Navigasi lewat hash (`#beranda`, `#data`, `#interpolasi`, `#diferensiasi`, `#lab`, `#kalkulator`, `#analisis`, `#tentang`), tanpa router.
 
 ## Peta kode
 
@@ -35,6 +35,7 @@ React 19 + TypeScript + Vite, KaTeX, WebR (dimuat dari CDN saat tombol "Jalankan
 | `src/Lessons.tsx` | Halaman Data, Interpolasi, Diferensiasi |
 | `src/Lab.tsx` | Lab 3D (sensitivitas satu ordinat) |
 | `src/Explore.tsx` | Halaman Analisis, Verifikasi WebR, Tentang |
+| `src/Calculator.tsx`, `src/calculation.ts`, `src/CalcChart.tsx` | Kalkulator WebR sesuai Shiny. Penghubung di tests/bridge.R. Grafik galat mencakup seluruh metode, tabel A.9 mengikuti mesin R. |
 | `src/Motion.tsx` + `motion.css` | Lapisan gerak asli: parallax, spotlight, tilt kartu beranda |
 | `src/Cinema.tsx` + `cinema.css` | Lapisan sinematik: Lenis, reveal GSAP, partikel, grain, magnetik, counter, judul per kata, tilt panel |
 | `src/kelompok.json` | Identitas kelompok |
@@ -44,14 +45,14 @@ React 19 + TypeScript + Vite, KaTeX, WebR (dimuat dari CDN saat tombol "Jalankan
 ## Keputusan penting (jangan dibatalkan tanpa alasan)
 
 1. **`public/r/proyek.R` adalah file revisi teman, disalin apa adanya.** Pemilik proyek menegaskan file itu tidak boleh diubah. Website yang menyesuaikan, bukan sebaliknya.
-2. **Jangan jalankan `Rscript tests/reference.R` sembarangan.** Skrip itu menimpa `hasil.txt` dan `grafik.png` dari `app.R`, bukan dari `proyek.R` revisi. `hasil.txt` dan `grafik/` saat ini berasal dari `proyek.R` revisi. Perbaiki `reference.R` dulu bila ingin dipakai lagi.
+2. `public/r/app.R` adalah salinan persis app (4).R. Setelah revisi, jalankan `Rscript tests/reference.R`. Skrip ini sudah diperbaiki dan hanya menghasilkan hitung.R, src/contoh.txt dan src/results.json. Grafik dan isi perhitungan hasil.txt tetap dari proyek.R. Sampul TXT sudah disesuaikan secara manual.
 3. Panel "Galat pemotongan" di Analisis hanya memuat 5 metode (tanpa Lagrange dan Newton Umum), mengikuti tabel A.9 di R. Alasan: jumlah sebagian suku Lagrange bukan polinom berderajat lebih rendah, dan Newton Umum identik dengan Newton Maju.
 4. Semua efek gerak harus tetap mati pada `prefers-reduced-motion: reduce`. Efek pointer hanya untuk `(hover: hover) and (pointer: fine)`.
 5. `main` di-remount tiap ganti halaman (`key={i}`). Hook di `Cinema.tsx` bergantung pada `page`, jadi pasang ulang efek saat halaman berganti.
 
 ## Yang belum selesai
 
-- [ ] Isi `src/kelompok.json`: `nomor`, `kelas`, `dosen` masih `[Nomor]`, `[Kelas]`, `[Nama dosen]`.
+- [x] Kelompok 4, Statistika B, Dr. Abdul Hoyyi, S.Si., M.Si. sudah tercantum di halaman Tentang dan hasil.txt.
 - [ ] `KELOMPOK` di `public/r/proyek.R` masih placeholder "Nama Ketua .... NIM ....". Minta teman memperbaikinya, lalu salin ulang file dan regenerasi `hasil.txt` serta grafik (`Rscript proyek.R` di folder bersih, hasilnya ke `Grafik_Output/`).
 - [ ] Catatan di `proyek.R` revisi (belum dibenahi, itu hak pemilik file): Grafik 4 ikut menyertakan Lagrange dan Newton Umum padahal tabel A.9 tidak; label sumbunya sebenarnya rata-rata geometrik; header menyebut nama file yang berbeda.
 - [ ] Belum diuji di perangkat sungguhan: tilt, magnetik, dan efek kata pada kursor asli; tampilan HP asli; performa 60 FPS pada laptop biasa.

@@ -37,6 +37,7 @@ Titik evaluasi: **x = 2,0** dan **x = 0,5**.
 | **Interpolasi** | Newton Maju/Mundur, Newton Umum, Lagrange, Gauss Maju/Mundur, Stirling beserta tabel bedanya |
 | **Diferensiasi** | Turunan pertama dan kedua dengan Newton Maju dan Mundur |
 | **Lab 3D** | Permukaan 3D yang menunjukkan efek perubahan satu nilai y |
+| **Kalkulator R** | 3–10 pasangan data, 1–8 titik evaluasi, 8 fungsi pembanding opsional, 5 grafik dan tabel yang dapat diunduh. Contoh tersedia langsung. Hitung ulang memerlukan internet untuk memuat WebR. |
 | **Analisis** | Perbandingan tujuh metode, galat pemotongan, perbandingan turunan, jalankan R di browser (WebR) |
 | **Tentang** | Identitas kelompok, unduhan program R, hasil, dan grafik |
 
@@ -59,25 +60,26 @@ npm run preview # mencoba hasil build
 
 ## Identitas kelompok
 
-Edit [`src/kelompok.json`](src/kelompok.json) (nomor kelompok, kelas, dosen, anggota). Urutan nama tidak menunjukkan jabatan. Jika nama berubah, perbarui juga `kel_default` di `public/r/app.R` dan `KELOMPOK` di `public/r/proyek.R`, lalu jalankan `Rscript tests/reference.R` bila ingin meregenerasi data acuan.
+Kelompok 4 · Kelas Statistika B · Dosen pengampu Dr. Abdul Hoyyi, S.Si., M.Si. Identitas web ada di [kelompok.json](src/kelompok.json). Urutan nama tidak menunjukkan jabatan. Sampul hasil.txt disesuaikan secara terpisah.
 
 ## Pengujian
 
 ```bash
 npm test                                                   # implementasi TypeScript vs data acuan R
-Rscript tests/reference.R                                  # regenerasi acuan, hasil.txt, grafik (butuh R, shiny, plotly, jsonlite)
+Rscript tests/reference.R                                  # perbarui hitung.R, contoh.txt dan results.json (R + jsonlite)
 NUMERIKA_URL=http://localhost:4173/ node tests/browser.mjs # uji interaksi (butuh Chrome, jalankan preview dulu)
+NUMERIKA_URL=http://localhost:4173/ node tests/calculator.mjs
 NUMERIKA_URL=http://localhost:4173/ node tests/theme.mjs   # uji tema pada lebar 360, 840, 1366
 ```
 
-> `Rscript tests/reference.R` menimpa `public/r/hasil.txt` dan `grafik.png` dari `app.R`. Jika kamu memakai `proyek.R` hasil revisi kelompok, jangan jalankan perintah ini tanpa memeriksa ulang kedua file tersebut.
+> Skrip acuan mengambil fungsi langsung dari app.R tanpa membuka Shiny. Skrip ini tidak menulis hasil.txt atau grafik dari proyek.R.
 
 ## Program R
 
 | File | Fungsi |
 | --- | --- |
 | [`proyek.R`](public/r/proyek.R) | Skrip utama: tabel beda, seluruh metode, turunan, galat, dan enam grafik. Hanya base R. Jalankan di sesi R baru karena skrip menghapus isi ruang kerja. |
-| [`app.R`](public/r/app.R) | Aplikasi R Shiny (butuh `shiny` dan `plotly`): ubah absis, titik evaluasi bebas, unduh laporan. |
+| [`app.R`](public/r/app.R) | Revisi Shiny kelompok dengan data bebas, tabel dan grafik (shiny dan plotly). |
 | [`hitung.R`](public/r/hitung.R) | Potongan rumus yang dijalankan WebR di browser. |
 | [`hasil.txt`](public/r/hasil.txt) | Keluaran lengkap `proyek.R`. |
 | [`grafik/`](public/r/grafik) | Enam grafik PNG hasil `proyek.R`. |

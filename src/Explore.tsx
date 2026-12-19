@@ -309,32 +309,35 @@ export function Analysis({ y, t }: Props) {
           Bila deret dihentikan setelah k suku, hasilnya menyimpang dari nilai
           akhir. Tabel ini memuat selisih itu pada x = {f(t, 3)}. Tanda ★
           menandai metode yang paling cepat mendekati hasil akhir pada kolom
-          tersebut. Lagrange dan Newton Umum tidak ditampilkan, sebab
-          jumlah sebagian sukunya tidak berupa polinom berderajat lebih rendah.
+          tersebut. Pada data berjarak sama ini, Newton Umum menghasilkan urutan
+          pendekatan yang sama dengan Newton Maju. Pada Lagrange, penjumlahan
+          sebagian suku tidak menurunkan derajat polinom basis.
         </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Metode</th>
-              {[1, 2, 3, 4].map((k) => (
-                <th key={k}>{k} suku</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {truncation.map((row, r) => (
-              <tr key={r}>
-                <td>{names[[0, 1, 4, 5, 6][r]]}</td>
-                {row.map((g, c) => (
-                  <td key={c}>
-                    {g.toExponential(2).replace(".", ",")}
-                    {g === Math.min(...truncation.map((q) => q[c])) ? " ★" : ""}
-                  </td>
+        <div className="scroll" tabIndex={0} aria-label="Galat per jumlah suku">
+          <table>
+            <thead>
+              <tr>
+                <th>Metode</th>
+                {[1, 2, 3, 4].map((k) => (
+                  <th key={k}>{k} suku</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {truncation.map((row, r) => (
+                <tr key={r}>
+                  <td>{names[[0, 1, 4, 5, 6][r]]}</td>
+                  {row.map((g, c) => (
+                    <td key={c}>
+                      {g.toExponential(2).replace(".", ",")}
+                      {g === Math.min(...truncation.map((q) => q[c])) ? " ★" : ""}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p>
           Titik di dekat ujung kiri data lebih cepat didekati Newton Maju,
           sedangkan titik di dekat ujung kanan lebih cepat didekati Newton
@@ -489,6 +492,7 @@ export function About() {
         ))}
       </ol>
       <h3>Unduh program</h3>
+      <p>Untuk mencoba data sendiri langsung di browser, buka <a href="#kalkulator">Kalkulator R</a>.</p>
       <div className="actions">
         {["app", "proyek", "hitung"].map((s, i) => (
           <a key={s} download href={"/r/" + s + ".R"}>

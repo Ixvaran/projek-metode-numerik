@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -20,12 +20,14 @@ import Lab from "./Lab";
 import { X, Y } from "./math";
 import { Data, Analysis, About, Verify, f } from "./Explore";
 import "./motion.css";
+const Calculator = lazy(() => import("./Calculator"));
 const pages = [
   "beranda",
   "data",
   "interpolasi",
   "diferensiasi",
   "lab",
+  "kalkulator",
   "analisis",
   "tentang",
 ];
@@ -35,6 +37,7 @@ const titles = [
   "Interpolasi",
   "Diferensiasi",
   "Lab 3D",
+  "Kalkulator R",
   "Analisis",
   "Tentang",
 ];
@@ -128,7 +131,7 @@ function App() {
             </button>
             {menu && <aside>{[1, 2, 3].map(link)}</aside>}
           </div>
-          {[4, 5, 6].map(link)}
+          {[4, 5, 6, 7].map(link)}
         </nav>
         <div className="tools">
           <button
@@ -156,7 +159,7 @@ function App() {
         ) : (
           <article>
             <h1>{titles[i]}</h1>
-            {i !== 6 && (
+            {(i < 5 || i === 6) && (
               <>
                 <div className="bar toolbar">
                   <button
@@ -240,11 +243,13 @@ function App() {
             ) : i === 4 ? (
               <Lab {...props} light={light} />
             ) : i === 5 ? (
+              <Suspense fallback={<p>Memuat kalkulator…</p>}><Calculator /></Suspense>
+            ) : i === 6 ? (
               <Analysis {...props} />
             ) : (
               <About />
             )}
-            {(i === 1 || i === 5) && (
+            {(i === 1 || i === 6) && (
               <Verify key={y.join() + ":" + t} {...props} />
             )}
             <div className="actions bottom">
@@ -255,9 +260,9 @@ function App() {
               <a
                 className="primary"
                 onClick={i <= 3 ? finish : undefined}
-                href={"#" + pages[(i + 1) % 7]}
+                href={"#" + pages[(i + 1) % pages.length]}
               >
-                {i <= 3 ? "Selesai & lanjut" : titles[(i + 1) % 7]}
+                {i <= 3 ? "Selesai & lanjut" : titles[(i + 1) % pages.length]}
                 <ArrowRight />
               </a>
             </div>
