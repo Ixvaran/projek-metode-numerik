@@ -1,0 +1,166 @@
+.sensitivity {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(300px, 1fr);
+  gap: 18px;
+  color: var(--ink);
+}
+.sensitivity section {
+  margin: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  gap: 17px;
+}
+.sensitivity p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+.sensitivity strong {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.sensitivity button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--edge);
+  background: var(--soft);
+  color: var(--ink);
+  min-height: 36px;
+  font-size: 14px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.sensitivity button:enabled:hover {
+  border-color: var(--mint);
+}
+.sensitivity button[aria-pressed="true"] {
+  color: var(--on-mint);
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.sensitivity button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.sl-bar,
+.sl-bar > div,
+.sl-camera,
+.sl-pick,
+.sl-result > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+.sl-pick button {
+  flex: 1;
+}
+.sl-camera {
+  justify-content: center;
+}
+.sl-camera button {
+  padding: 7px 10px;
+}
+.sl-camera svg {
+  height: 17px;
+  width: 17px;
+}
+.sl-chart .sl-image {
+  width: 100%;
+  height: clamp(320px, 34vw, 475px);
+  flex: 1;
+  min-height: 310px;
+  display: block;
+
+  color: var(--muted);
+  fill: currentColor;
+  font: 13px monospace;
+}
+.sl-chart canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.sl-chart canvas:active {
+  cursor: grabbing;
+}
+.sl-controls label {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.sl-controls output,
+.sl-result span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  float: right;
+  color: var(--ink);
+}
+.sl-controls select {
+  display: block;
+  width: 100%;
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  font: inherit;
+  border-radius: 9px;
+  padding: 10px;
+  margin-top: 9px;
+}
+.sl-controls input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: var(--mint);
+  margin: 10px 0 0;
+  cursor: pointer;
+}
+.sl-result {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.sl-result > div:last-child,
+.sl-result > div:last-child span,
+.sl-controls b {
+  color: var(--mint);
+}
+.sl-result > div:last-child {
+  border-top: 1px solid var(--edge);
+  margin-top: 7px;
+  padding-top: 7px;
+}
+@media (max-width: 850px) {
+  .sensitivity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sensitivity section {
+    padding: 14px;
+    gap: 12px;
+  }
+  .sensitivity strong {
+    font-size: 15px;
+  }
+  .sl-bar button {
+    padding: 6px 9px;
+  }
+  .sl-camera button {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 6px;
+  }
+  .sl-chart svg.sl-image {
+    min-height: 0;
+    flex: auto;
+    height: auto;
+  }
+}

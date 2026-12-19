@@ -1,0 +1,217 @@
+.nm-story {
+  --step: max(540px, 72svh);
+  --anchor: max(12px, calc((100svh - var(--step)) / 2));
+  display: grid;
+  grid-template-columns: 39% 56%;
+  justify-content: space-between;
+  position: relative;
+  margin-block: clamp(80px, 12vw, 170px) var(--anchor);
+  border-top: 1px solid var(--edge);
+}
+.nm-story figure {
+  position: sticky;
+  top: var(--anchor);
+  margin: 0;
+  align-self: start;
+  grid-area: 1/2;
+  height: var(--step);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+}
+.nm-story figure::before {
+  content: "";
+  position: absolute;
+  inset: 5% 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 36% 60%,
+      color-mix(in srgb, var(--mint) 7%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 73% 50%,
+      color-mix(in srgb, var(--purple) 9%, transparent),
+      transparent 60%
+    );
+}
+.nm-story figure svg {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: min(47svh, 475px);
+  margin-block: 24px;
+  overflow: visible;
+}
+.nm-story figure text {
+  font-size: 18px;
+  fill: var(--muted);
+}
+.nm-story dl {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+.nm-story dt {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 15px;
+}
+.nm-story dd {
+  margin: 3px 0 0;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.nm-story dl div:nth-child(2) dd {
+  color: var(--mint);
+}
+.nm-story dl div:last-child dd {
+  color: var(--purple);
+}
+.nm-steps {
+  display: flex;
+  justify-content: space-between;
+  max-width: 100%;
+  gap: clamp(8px, 2vw, 42px);
+}
+.nm-story .nm-steps button {
+  white-space: nowrap;
+  padding: 10px 2px;
+  border: 0;
+  border-radius: 0;
+  position: relative;
+  background: transparent;
+  color: var(--muted);
+  font-size: clamp(13px, 1.12vw, 16px);
+  font-weight: 600;
+}
+.nm-story .nm-steps button:is(:hover, [aria-current="step"]) {
+  color: var(--ink);
+}
+.nm-steps button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--mint);
+  opacity: 0;
+  transform: scaleX(0.65);
+}
+.nm-steps button[aria-current="step"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.nm-narrative {
+  grid-area: 1/1;
+}
+.nm-narrative > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: var(--step);
+  gap: 24px;
+}
+.nm-story h2 {
+  font-size: clamp(32px, 4.1vw, 62px);
+  line-height: 1.09;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.nm-story p {
+  max-width: 41ch;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: clamp(16px, 1.3vw, 19px);
+}
+.nm-story a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+  font-weight: 700;
+  padding-block: 8px;
+  scroll-margin-block: 28svh;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nm-steps button::after {
+    transition:
+      transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 0.15s ease;
+  }
+  .nm-story a svg {
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nm-story a:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+@media (max-width: 760px) and (min-height: 520px) {
+  .nm-story {
+    --step: max(93svh, 630px);
+    --anchor: 0px;
+    --chart: min(49svh, 78vw + 64px);
+    grid-template-columns: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .nm-story figure {
+    grid-area: 1/1;
+    background: var(--bg);
+    height: var(--chart);
+    z-index: 1;
+    padding-block: 12px;
+  }
+  .nm-story figure svg {
+    margin-block: 12px;
+  }
+  .nm-story figure text {
+    font-size: 22px;
+  }
+  .nm-story dd {
+    font-size: 18px;
+  }
+  .nm-story dt {
+    font-size: 13px;
+  }
+  .nm-narrative > div {
+    padding-top: var(--chart);
+    gap: 14px;
+  }
+  .nm-story a {
+    scroll-margin: var(--chart) 0 12px;
+  }
+}
+@media (max-height: 519px),
+  (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .nm-story {
+    display: block;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+  .nm-story figure {
+    position: static;
+    height: auto;
+    padding-block: 20px;
+  }
+  .nm-story figure svg {
+    max-height: none;
+  }
+  .nm-story .nm-steps {
+    display: none;
+  }
+  .nm-story .nm-narrative > div {
+    min-height: 0;
+    padding-block: 28px;
+    gap: 14px;
+  }
+}

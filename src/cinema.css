@@ -1,0 +1,26 @@
+/* Cinematic layer: particles, film grain, metrics strip. */
+.particles{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.7}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+:root[data-theme=light] .grain{opacity:.035;mix-blend-mode:multiply}
+:root[data-theme=light] .particles{opacity:.35}
+@media(prefers-reduced-motion:no-preference){
+  .grain{animation:grain 1.2s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+}
+@media(prefers-reduced-motion:reduce){.particles,.grain{display:none}}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:clamp(48px,8vw,120px) 0;border:1px solid var(--edge);border-radius:22px;overflow:hidden;background:var(--edge)}
+.metrics>div{background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(14px);padding:clamp(22px,3vw,44px) clamp(16px,2vw,32px);display:flex;flex-direction:column;gap:8px;position:relative;transition:background .4s}
+.metrics>div::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--mint) 14%,transparent),transparent 65%);opacity:0;transition:opacity .5s}
+.metrics>div:hover::after{opacity:1}
+.metrics b{font-size:clamp(38px,5.4vw,84px);font-weight:720;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--mint),#a98bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metrics span{color:var(--muted);font-size:clamp(13px,1.1vw,16px);line-height:1.4}
+@media(max-width:700px){.metrics{grid-template-columns:repeat(2,1fr)}}
+
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.word{display:inline-block;will-change:transform}
+.tilt{position:relative;transform-style:preserve-3d;transform:perspective(1100px);transition:box-shadow .3s}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--mint) 11%,transparent),transparent 60%)}
+.tilt:hover::after{opacity:1}
+.tilt:hover{box-shadow:0 24px 60px #0003}

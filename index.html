@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0e16" />
+    <script>
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem("numerika-theme");
+      } catch {}
+      const light = savedTheme === "light";
+      document.documentElement.dataset.theme = light ? "light" : "dark";
+      document.querySelector('meta[name="theme-color"]').content = light
+        ? "#f7f9fb"
+        : "#0b0e16";
+    </script>
+    <meta name="description" content="Pelajari tujuh metode interpolasi, turunan Newton, dan sensitivitas data melalui simulasi 3D dan perhitungan R di NUMERIKA, proyek Statistika Universitas Diponegoro."/>
+    <title>NUMERIKA · Laboratorium Metode Numerik</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
