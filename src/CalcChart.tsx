@@ -115,6 +115,15 @@ function Plot({ chart: { title, axis, series, labels } }: { chart: Chart }) {
       ? []
       : [{ ...s, value: bars ? (10 ** y).toExponential(3) : fmt(y, 9), y }];
   });
+  const polynomial = series.find((s) => s.name === "P(x)");
+  const y = polynomial?.y[polynomial.x.indexOf(selected)];
+  const coordinates =
+    y == null
+      ? null
+      : {
+          x: `x = ${fmt(selected, 9)}`,
+          y: `y = ${fmt(y, 9)}`,
+        };
   const group = ((right - left) / xs.length) * 0.83;
   const barWidth = group / visible.length;
   return (
@@ -230,8 +239,17 @@ function Plot({ chart: { title, axis, series, labels } }: { chart: Chart }) {
           ))}
       </svg>
       <label>
-        {axis} · {bars && small ? selected + " · " : ""}
-        {bars ? label(selected) : fmt(selected, 9)}
+        {coordinates ? (
+          <span className="calc-coordinates">
+            <span>{coordinates.x}</span>
+            <strong>{coordinates.y}</strong>
+          </span>
+        ) : (
+          <>
+            {axis} · {bars && small ? selected + " · " : ""}
+            {bars ? label(selected) : fmt(selected, 9)}
+          </>
+        )}
         <input
           type="range"
           min="0"
@@ -240,8 +258,12 @@ function Plot({ chart: { title, axis, series, labels } }: { chart: Chart }) {
           onChange={(e) => setFocus(+e.target.value)}
           aria-label={axis}
           aria-valuetext={[
-            label(selected),
-            ...readings.map((s) => s.name + " " + s.value),
+            coordinates
+              ? coordinates.x + ", " + coordinates.y
+              : label(selected),
+            ...readings
+              .filter((s) => s.name !== polynomial?.name)
+              .map((s) => s.name + " " + s.value),
           ].join(", ")}
         />
       </label>

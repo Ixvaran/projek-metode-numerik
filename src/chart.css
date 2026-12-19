@@ -26,6 +26,16 @@
   font-size: 0.85rem;
   font-weight: 650;
 }
+.calc-coordinates {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-variant-numeric: tabular-nums;
+}
+.calc-coordinates strong {
+  color: var(--mint);
+}
 .calc-chart input[type="range"] {
   min-width: 90px;
   flex: 1;
