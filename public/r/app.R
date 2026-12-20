@@ -1,12 +1,3 @@
-################################################################################
-##   APLIKASI SHINY - INTERPOLASI DAN DIFERENSIASI NUMERIK                      ##
-##   (Tema Natal)                                                               ##
-##                                                                              ##
-##   Cara menjalankan : buka file ini di RStudio lalu klik "Run App",           ##
-##                      atau di console:  shiny::runApp("app.R")                ##
-##   Paket            : shiny, plotly (dipasang otomatis bila belum ada)        ##
-################################################################################
-
 paket <- c("shiny", "plotly")
 hilang <- paket[!vapply(paket, requireNamespace, logical(1), quietly = TRUE)]
 if (length(hilang)) {
@@ -16,14 +7,13 @@ if (length(hilang)) {
 library(shiny)
 library(plotly)
 
-MAXT <- 8     # maksimum banyak titik evaluasi
+MAXT <- 8     
 
-# Data contoh (sama dengan soal) ------------------------------------------------
 DEF <- list(x = "0.1, 0.6, 1.1, 1.6, 2.1",
             y = "1.1052, 1.8221, 3.0042, 4.9530, 8.1662",
             titik = "2.0, 0.5")
 
-# Fungsi pembanding (dugaan fungsi asal) beserta turunannya --------------------
+
 PEMBANDING <- list(
   "e^x"     = list(nama = "e^x",     f = exp,                    d1 = exp,                       d2 = exp),
   "ln(x)"   = list(nama = "ln(x)",   f = log,                    d1 = function(x) 1 / x,         d2 = function(x) -1 / x^2),
@@ -47,21 +37,17 @@ parse_angka <- function(s) {
   suppressWarnings(as.numeric(v))
 }
 
-# ============================================================================== #
-#  MESIN PERHITUNGAN  (isi sama dengan skrip R: semua tabel dibuat sebagai teks) #
-# ============================================================================== #
 engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRUE) {
 
   n  <- length(x); mt <- length(titik)
   h  <- (x[n] - x[1]) / (n - 1)
-  sama   <- max(abs(diff(x) - h)) < 1e-9 * max(1, abs(h))     # data berjarak sama?
+  sama   <- max(abs(diff(x) - h)) < 1e-9 * max(1, abs(h))     
   ganjil <- (n %% 2 == 1)
-  pcm <- if (ganjil) (n + 1) / 2 else n / 2                    # pusat Gauss Maju (& Stirling)
-  pcb <- if (ganjil) (n + 1) / 2 else n / 2 + 1                # pusat Gauss Mundur
+  pcm <- if (ganjil) (n + 1) / 2 else n / 2                    
+  pcb <- if (ganjil) (n + 1) / 2 else n / 2 + 1                
   pc  <- pcm
   dalam <- titik >= x[1] - 1e-12 & titik <= x[n] + 1e-12
 
-  # ---------------- simbol & penampung teks ---------------------------------- #
   K <- list(h = "\u2500", v = "\u2502", tl = "\u250c", tm = "\u252c", tr = "\u2510",
             ml = "\u251c", mm = "\u253c", mr = "\u2524", bl = "\u2514", bm = "\u2534",
             br = "\u2518", H = "\u2550", sq = "#", arrow = ">>", ok = "[OK]",
@@ -82,7 +68,7 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
     ifelse(is.na(v), "", formatC(v, format = "f", digits = d))
   }
   fe <- function(v) formatC(v, format = "e", digits = 2)
-  fx <- function(v) vapply(v, function(u) {          # tampilan nilai x: 2 -> "2.0", 1.25 -> "1.25"
+  fx <- function(v) vapply(v, function(u) {          
     s <- sub("0+$", "", formatC(u, format = "f", digits = 6))
     if (grepl("\\.$", s)) paste0(s, "0") else s
   }, "")
@@ -130,7 +116,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
 
   tandai <- function(v, aktif) ifelse(v == "", "", ifelse(aktif, paste0("[", v, "]"), paste0(" ", v, " ")))
 
-  # ---------------- tabel beda hingga & beda terbagi ------------------------- #
   beda_hingga <- function(v) {
     m <- length(v); M <- matrix(NA_real_, m, m); M[, 1] <- v
     for (k in 2:m) for (j in 1:(m - k + 1)) M[j, k] <- M[j + 1, k - 1] - M[j, k - 1]
@@ -184,7 +169,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
     cetak_tabel(m, rata = c("kiri", "kanan", "kanan", "kanan", "kanan"))
   }
 
-  # ---------------- 7 metode interpolasi ------------------------------------- #
   suku_maju <- function(xv) {
     s <- (xv - x[1]) / h; k <- 0:(n - 1)
     list(s = s,
@@ -262,7 +246,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
       else { mm <- k %/% 2; m[pc - mm - 1, k + 1] <- TRUE; m[pc - mm, k + 1] <- TRUE }
     }; m }
 
-  # Metode yang tersedia untuk data ini
   MET <- list("Newton Umum (Beda Terbagi)" = suku_newton_umum, "Lagrange" = suku_lagrange)
   if (sama) {
     MET <- c(list("Newton Maju" = suku_maju, "Newton Mundur" = suku_mundur), MET,
@@ -274,8 +257,7 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
   HASIL <- matrix(0, length(MET), mt, dimnames = list(names(MET), fx(titik)))
   for (a in seq_along(MET)) for (b in seq_len(mt)) HASIL[a, b] <- nilai_interp(MET[[a]], titik[b])
 
-  # ---------------- turunan -------------------------------------------------- #
-  pmul_lin <- function(cf, r) c(0, cf) - r * c(cf, 0)        # (s - r) * polinom
+  pmul_lin <- function(cf, r) c(0, cf) - r * c(cf, 0)      
   pder     <- function(cf) if (length(cf) <= 1) 0 else cf[-1] * seq_len(length(cf) - 1)
   peval    <- function(cf, s) sum(cf * s^(seq_along(cf) - 1))
   poli_faktor <- function(arah, k) {
@@ -300,7 +282,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
     r <- hit_turunan(p, arah, xv); sum(r$kon[r$ks <= orde]) / h^p
   }
 
-  # polinom dalam bentuk monomial (dipusatkan) -> untuk kurva & data tak seragam
   xm <- mean(x)
   PC <- { total <- rep(0, n); basis <- 1
     for (k in 0:(n - 1)) {
@@ -313,7 +294,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
   poli2 <- function(t) vapply(t, function(u) peval(pder(pder(PC)), u - xm), 0)
   nilai_t <- function(p, xv) if (sama) turunan(p, "maju", xv) else if (p == 1) poli1(xv) else poli2(xv)
 
-  # ---------------- galat pemotongan ----------------------------------------- #
   galat_dari <- function(daftar, xv) {
     g <- t(sapply(daftar, function(fn) {
       r <- fn(xv); kum <- cumsum(r$faktor * r$beda)
@@ -327,9 +307,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
   galat_pemotongan <- function(xv) galat_dari(MET_ORDE, xv)
   galat_grafik     <- function(xv) galat_dari(MET, xv)
 
-  # ============================================================================ #
-  #  BAGIAN-BAGIAN LAPORAN (tiap bagian = satu tab di aplikasi)                  #
-  # ============================================================================ #
   tdk_tersedia <- function(kode, nama, alasan) {
     subjudul(kode, nama)
     para(paste0("Tidak tersedia untuk data ini. ", alasan))
@@ -517,7 +494,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
     }
   }
 
-  # ---- Bagian B: diferensiasi ------------------------------------------------ #
   sec_B0 <- function() {
     para(paste0("Turunan diperoleh dengan menurunkan polinom Newton terhadap x, memakai dx = h", K$dot, "du, sehingga  y'(x) = (1/h)", K$dot,
                 "dP/du  dan  y''(x) = (1/h", K$sup[2], ")", K$dot, "d", K$sup[2], "P/du", K$sup[2],
@@ -667,9 +643,6 @@ engine <- function(x, y, titik, fb = NULL, DESIMAL = 6, LEBAR = 90, SIMBOL = TRU
   environment()
 }
 
-# ============================================================================== #
-#  FUNGSI GRAFIK (plotly)                                                        #
-# ============================================================================== #
 fx_global <- function(v) vapply(v, function(u) {
   s <- sub("0+$", "", formatC(u, format = "f", digits = 6))
   if (grepl("\\.$", s)) paste0(s, "0") else s
@@ -684,7 +657,6 @@ rentang_x <- function(e) {
   seq(r[1] - pd, r[2] + pd, length.out = 400)
 }
 
-# ---- gaya umum grafik: ruang (margin) lega agar judul, sumbu, dan legenda tidak mepet -------
 jdl    <- function(t) list(text = paste0("<b>", t, "</b>"), font = list(size = 18, color = "#b71c1c"),
                            x = 0.5, xanchor = "center", y = 0.97, yanchor = "top")
 sb     <- function(t) list(text = t, standoff = 18, font = list(size = 13))
@@ -800,9 +772,6 @@ g_konv_turunan <- function(e, k) {
            legend = LEG)
 }
 
-# ============================================================================== #
-#  ANTARMUKA                                                                     #
-# ============================================================================== #
 vt <- function(id) verbatimTextOutput(paste0("t_", id))
 
 ui <- fluidPage(
@@ -866,25 +835,25 @@ ui <- fluidPage(
       uiOutput("catatan"),
       tabsetPanel(id = "utama",
         tabPanel("Data", br(), vt("data")),
-        tabPanel("A. Interpolasi", br(),
+        tabPanel("Interpolasi", br(),
           tabsetPanel(
-            tabPanel("A.1 Newton Maju", br(), vt("A1")),
-            tabPanel("A.2 Newton Mundur", br(), vt("A2")),
-            tabPanel("A.3 Newton Umum", br(), vt("A3")),
-            tabPanel("A.4 Lagrange", br(), vt("A4")),
-            tabPanel("A.5 Gauss Maju", br(), vt("A5")),
-            tabPanel("A.6 Gauss Mundur", br(), vt("A6")),
-            tabPanel("A.7 Stirling", br(), vt("A7")),
-            tabPanel("A.8 Rekapitulasi", br(), vt("A8")),
-            tabPanel("A.9 Galat", br(), vt("A9")))),
-        tabPanel("B. Diferensiasi", br(), vt("B0"),
+            tabPanel("Newton Maju", br(), vt("A1")),
+            tabPanel("Newton Mundur", br(), vt("A2")),
+            tabPanel("Newton Umum", br(), vt("A3")),
+            tabPanel("Lagrange", br(), vt("A4")),
+            tabPanel("Gauss Maju", br(), vt("A5")),
+            tabPanel("Gauss Mundur", br(), vt("A6")),
+            tabPanel("Stirling", br(), vt("A7")),
+            tabPanel("Rekapitulasi", br(), vt("A8")),
+            tabPanel("Galat", br(), vt("A9")))),
+        tabPanel("Diferensiasi", br(), vt("B0"),
           tabsetPanel(
-            tabPanel("B.1 y' Maju", br(), vt("B1")),
-            tabPanel("B.2 y' Mundur", br(), vt("B2")),
-            tabPanel("B.3 y'' Maju", br(), vt("B3")),
-            tabPanel("B.4 y'' Mundur", br(), vt("B4")),
-            tabPanel("B.5 Rekapitulasi", br(), vt("B5")),
-            tabPanel("B.6 Pengaruh Orde", br(), vt("B6")))),
+            tabPanel("y' Maju", br(), vt("B1")),
+            tabPanel("y' Mundur", br(), vt("B2")),
+            tabPanel("y'' Maju", br(), vt("B3")),
+            tabPanel("y'' Mundur", br(), vt("B4")),
+            tabPanel("Rekapitulasi", br(), vt("B5")),
+            tabPanel("Pengaruh Orde", br(), vt("B6")))),
         tabPanel("Grafik", br(),
           tabsetPanel(
             tabPanel("Kurva Polinom", br(), plotlyOutput("g1", height = "520px")),
@@ -897,9 +866,6 @@ ui <- fluidPage(
   )
 )
 
-# ============================================================================== #
-#  SERVER                                                                        #
-# ============================================================================== #
 server <- function(input, output, session) {
 
   param <- reactiveVal(list(x = DEF$x, y = DEF$y, titik = DEF$titik, pemb = "e^x", des = 6, simbol = TRUE))

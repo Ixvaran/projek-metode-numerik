@@ -1,20 +1,20 @@
 ══════════════════════════════════════════════════════════════════════════════════════════
-                             TUGAS PROYEK  -  METODE NUMERIK                              
-             Implementasi Interpolasi dan Diferensiasi Numerik Menggunakan R              
+                             TUGAS PROYEK  -  METODE NUMERIK
+             Implementasi Interpolasi dan Diferensiasi Numerik Menggunakan R
                              Kelompok 4 · Kelas Statistika B
-  Dosen pengampu: Dr. Abdul Hoyyi, S.Si., M.Si.
+                      Dosen pengampu: Dr. Abdul Hoyyi, S.Si., M.Si.
 ══════════════════════════════════════════════════════════════════════════════════════════
   Disusun oleh :
-    1. Virziankha Merdeka Darwanto
-    2. Sam Alinskie
-    3. Nadhif Nuril Fajrin
+    1. Sam Alinskie
+    2. Nadhif Nuril Fajrin
+    3. Virziankha Merdeka Darwanto
     4. Nabilatuz Zahra
     5. Muhammad Farhan Fauzul Adzim
   Departemen Statistika - FSM - Universitas Diponegoro - Semarang 2026
-  Dijalankan   : 19-12-2026  11:51:37
+  Dijalankan   : 20-12-2026  11:03:52
 
 ══════════════════════════════════════════════════════════════════════════════════════════
-                                    DATA DAN PARAMETER                                    
+                                    DATA DAN PARAMETER
 ══════════════════════════════════════════════════════════════════════════════════════════
   ┌───┬─────┬───────────┬───────────────────┐
   │ i │ xi  │ yi (data) │ e^xi (pembanding) │
@@ -34,7 +34,7 @@
   Penanda [ ] pada tabel beda   : elemen beda yang masuk dalam rumus metode
 
 ══════════════════════════════════════════════════════════════════════════════════════════
-                             BAGIAN A  -  INTERPOLASI NUMERIK                             
+                             BAGIAN A  -  INTERPOLASI NUMERIK
 ══════════════════════════════════════════════════════════════════════════════════════════
 
 # A.1  INTERPOLASI NEWTON MAJU
@@ -165,21 +165,21 @@
 ──────────────────────────────────────────────────────────────────────────────────────────
   Rumus  (n = 4, yaitu 5 titik data x0, x1, ..., xn):
 
-              (x-x1)(x-x2)(x-x3) ... (x-xn)  
+              (x-x1)(x-x2)(x-x3) ... (x-xn)
   Pn(x) =   ───────────────────────────────── y0  +
             (x0-x1)(x0-x2)(x0-x3) ... (x0-xn)
 
-              (x-x0)(x-x2)(x-x3) ... (x-xn)  
+              (x-x0)(x-x2)(x-x3) ... (x-xn)
             ───────────────────────────────── y1  +
             (x1-x0)(x1-x2)(x1-x3) ... (x1-xn)
 
-              (x-x0)(x-x1)(x-x3) ... (x-xn)  
+              (x-x0)(x-x1)(x-x3) ... (x-xn)
             ───────────────────────────────── y2  +
             (x2-x0)(x2-x1)(x2-x3) ... (x2-xn)
                               :
                               :
 
-              (x-x0)(x-x1)(x-x2) ... (x-x(n-1))  
+              (x-x0)(x-x1)(x-x2) ... (x-x(n-1))
             ───────────────────────────────────── yn
             (xn-x0)(xn-x1)(xn-x2) ... (xn-x(n-1))
 
@@ -395,6 +395,10 @@
     baru terlihat pada galat pemotongan, yaitu selisih terhadap hasil akhir bila deret
     dihentikan setelah k suku.
 
+  Tabel galat pemotongan membandingkan lima metode beda hingga. Grafik 4 memuat ketujuh
+    metode dan memakai rata-rata geometrik galat dari satu hingga empat suku, dengan
+    batas bawah 10^-15.
+
   Galat pemotongan (tanda * = terkecil pada kolom tersebut):
 
   ┌───────────────┬────────────┬────────────┬────────────┬────────────┐
@@ -420,7 +424,7 @@
     >> Paling cepat konvergen di x = 0.5 : Newton Maju
 
 ══════════════════════════════════════════════════════════════════════════════════════════
-                            BAGIAN B  -  DIFERENSIASI NUMERIK                             
+                            BAGIAN B  -  DIFERENSIASI NUMERIK
 ══════════════════════════════════════════════════════════════════════════════════════════
   Turunan diperoleh dengan menurunkan polinom Newton terhadap x, memakai dx = h*du,
     sehingga y'(x) = (1/h)*dP/du dan y''(x) = (1/h^2)*d^2P/du^2.  Dihitung di x = 2.0

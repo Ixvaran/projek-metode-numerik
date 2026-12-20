@@ -60,13 +60,15 @@ npm run preview # mencoba hasil build
 
 ## Identitas kelompok
 
-Kelompok 4 · Kelas Statistika B · Dosen pengampu Dr. Abdul Hoyyi, S.Si., M.Si. Identitas web ada di [kelompok.json](src/kelompok.json). Urutan nama tidak menunjukkan jabatan. Sampul hasil.txt disesuaikan secara terpisah.
+Kelompok 4 · Kelas Statistika B · Dosen pengampu Dr. Abdul Hoyyi, S.Si., M.Si. Identitas web ada di [kelompok.json](src/kelompok.json). Urutan nama tidak menunjukkan jabatan. Urutan mengikuti sampul laporan. Samakan nama di proyek.R sebelum membuat ulang hasil.txt.
 
 ## Pengujian
 
 ```bash
 npm test                                                   # implementasi TypeScript vs data acuan R
 Rscript tests/reference.R                                  # perbarui hitung.R, contoh.txt dan results.json (R + jsonlite)
+Rscript tests/exports.R                                    # perbarui hasil.txt dan tujuh PNG dari proyek.R
+NUMERIKA_URL=http://localhost:4173/ node tests/publication.mjs # cek identitas, tabel dan 11 unduhan
 NUMERIKA_URL=http://localhost:4173/ node tests/browser.mjs # uji interaksi (butuh Chrome, jalankan preview dulu)
 NUMERIKA_URL=http://localhost:4173/ node tests/calculator.mjs
 NUMERIKA_URL=http://localhost:4173/ node tests/theme.mjs   # uji tema pada lebar 360, 840, 1366
@@ -79,7 +81,7 @@ NUMERIKA_URL=http://localhost:4173/ node tests/theme.mjs   # uji tema pada lebar
 | File | Fungsi |
 | --- | --- |
 | [`proyek.R`](public/r/proyek.R) | Skrip utama: tabel beda, seluruh metode, turunan, galat, dan enam grafik. Hanya base R. Jalankan di sesi R baru karena skrip menghapus isi ruang kerja. |
-| [`app.R`](public/r/app.R) | Revisi Shiny kelompok dengan data bebas, tabel dan grafik (shiny dan plotly). |
+| [`app.R`](public/r/app.R) | Salinan SHINY_METNUM_KELOMPOK_4.R dengan data bebas, tabel dan grafik (shiny dan plotly). |
 | [`hitung.R`](public/r/hitung.R) | Potongan rumus yang dijalankan WebR di browser. |
 | [`hasil.txt`](public/r/hasil.txt) | Keluaran lengkap `proyek.R`. |
 | [`grafik/`](public/r/grafik) | Enam grafik PNG hasil `proyek.R`. |

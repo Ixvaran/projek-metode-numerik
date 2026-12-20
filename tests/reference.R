@@ -6,8 +6,9 @@ blok <- function(a,b) {
   src[awal:(akhir-1)]
 }
 kode <- c("# Dibuat dari app.R dan tests/bridge.R oleh tests/reference.R.",
-          blok("^MAXT <-","^#  FUNGSI GRAFIK") , blok("^rentang_x <-","^# ---- gaya umum"),
+          blok("^MAXT <-","^fx_global <-"), blok("^rentang_x <-","^jdl +<-"),
           readLines("tests/bridge.R"))
+kode <- trimws(kode, which = "right")
 eval(parse(text=kode))
 x <- parse_angka(DEF$x); y <- parse_angka(DEF$y); t <- parse_angka(DEF$titik)
 m <- engine(x,y,t)

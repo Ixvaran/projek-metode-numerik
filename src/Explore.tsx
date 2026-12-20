@@ -306,12 +306,15 @@ export function Analysis({ y, t }: Props) {
       <div className="panel">
         <h2>Galat pemotongan</h2>
         <p>
-          Bila deret dihentikan setelah k suku, hasilnya menyimpang dari nilai
-          akhir. Tabel ini memuat selisih itu pada x = {f(t, 3)}. Tanda ★
-          menandai metode yang paling cepat mendekati hasil akhir pada kolom
-          tersebut. Pada data berjarak sama ini, Newton Umum menghasilkan urutan
-          pendekatan yang sama dengan Newton Maju. Pada Lagrange, penjumlahan
-          sebagian suku tidak menurunkan derajat polinom basis.
+          Pada x = {f(t, 3)}, setiap kolom menunjukkan selisih mutlak antara
+          hasil sementara dan hasil lengkap lima suku. Tanda ★
+          menunjukkan galat terkecil di kolom tersebut.
+        </p>
+        <p>
+          Tabel ini membandingkan lima metode. Pada data berjarak sama ini,
+          Newton Umum memberi pendekatan yang sama dengan Newton Maju pada
+          setiap langkah. Pada Lagrange, tiap polinom basis tetap berderajat
+          empat meskipun baru sebagian suku yang dijumlahkan.
         </p>
         <div className="scroll" tabIndex={0} aria-label="Galat per jumlah suku">
           <table>
@@ -339,11 +342,18 @@ export function Analysis({ y, t }: Props) {
           </table>
         </div>
         <p>
-          Titik di dekat ujung kiri data lebih cepat didekati Newton Maju,
-          sedangkan titik di dekat ujung kanan lebih cepat didekati Newton
-          Mundur. Gauss dan Stirling bekerja paling baik di sekitar titik
-          tengah.
+          Grafik Perbandingan Galat di <a href="#kalkulator">Kalkulator R</a>{" "}
+          mencakup ketujuh metode untuk data soal. Grafik merangkum galat
+          dari satu hingga empat suku dengan rata-rata geometrik. Untuk
+          menghitung logaritma, setiap galat di bawah 10⁻¹⁵ dianggap 10⁻¹⁵.
         </p>
+        {y === Y && (
+          <p>
+            Pada x = 2,0, Newton Mundur memiliki rata-rata geometrik galat
+            terkecil. Pada x = 0,5, Newton Maju dan Newton Umum berbagi
+            posisi pertama dengan nilai yang sama.
+          </p>
+        )}
       </div>
       <div className="panel">
         <h2>Hasil di kedua titik</h2>
@@ -417,10 +427,9 @@ export function Analysis({ y, t }: Props) {
         </div>
         {y === Y && (
           <p>
-            Untuk memeriksa hasilnya, kita juga mencari koefisien polinom dengan
-            menyelesaikan sistem Vandermonde di R. Di kedua titik, hasil ketujuh
-            metode cocok dengan hasil perhitungan ini hingga delapan angka di
-            belakang koma.
+            R menghitung nilai acuan P(x) dengan rumus Newton beda terbagi.
+            Pada kedua titik evaluasi, hasil ketujuh metode cocok dengan
+            nilai acuan hingga delapan angka di belakang koma.
           </p>
         )}
         <h3>Turunan Newton Maju dan Newton Mundur</h3>
@@ -491,11 +500,40 @@ export function About() {
           <li key={i}>{nama}</li>
         ))}
       </ol>
+      <h3>Hasil website</h3>
+      <p>
+        Pada <a href="#data">lima titik data soal</a>, ketujuh metode{" "}
+        <a href="#interpolasi">interpolasi</a> menghasilkan polinom yang sama.
+        Tabel berikut merangkum nilai polinom dan kedua{" "}
+        <a href="#diferensiasi">turunannya</a> hingga enam angka desimal
+        seperti pada laporan.
+      </p>
+      <div className="scroll" tabIndex={0} aria-label="Ringkasan hasil proyek">
+        <table>
+          <thead>
+            <tr><th>x</th><th>P(x)</th><th>P′(x)</th><th>P″(x)</th></tr>
+          </thead>
+          <tbody>
+            {official.map(([x, ...values]) => (
+              <tr key={x}>
+                <th scope="row">{f(x, 1)}</th>
+                {values.map((v, i) => <td key={i}>{f(v, 6)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Di <a href="#analisis">Analisis</a>, pilih <strong>Jalankan R</strong>{" "}
+        untuk memeriksa hasil pada titik yang Anda pilih. Gunakan{" "}
+        <a href="#lab">Lab 3D</a> untuk mengamati pengaruh perubahan satu
+        nilai data atau <a href="#kalkulator">Kalkulator R</a> untuk mencoba
+        data sendiri.
+      </p>
       <h3>Unduh program</h3>
-      <p>Untuk mencoba data sendiri langsung di browser, buka <a href="#kalkulator">Kalkulator R</a>.</p>
       <div className="actions">
         {["app", "proyek", "hitung"].map((s, i) => (
-          <a key={s} download href={"/r/" + s + ".R"}>
+          <a key={s} download={s === "app" ? "SHINY_METNUM_KELOMPOK_4.R" : s + ".R"} href={"/r/" + s + ".R"}>
             <Download size={17} />
             {["R Shiny", "Skrip R", "Kode WebR"][i]}
           </a>
@@ -503,7 +541,7 @@ export function About() {
       </div>
       <p>
         Untuk menjalankan aplikasi Shiny, pastikan paket shiny dan plotly sudah
-        terpasang. Buka app.R di RStudio, lalu pilih Run App. Jika ingin melihat
+        terpasang. Buka berkas Shiny di RStudio, lalu pilih Run App. Jika ingin melihat
         seluruh langkah perhitungan, jalankan proyek.R di sesi R baru karena
         skrip ini menghapus objek di ruang kerja.
       </p>

@@ -187,11 +187,6 @@ export default function Calculator() {
             >
               {sections[tab].map((name, i) => (
                 <option key={i} value={i}>
-                  {tab === 2
-                    ? "A." + (i + 1) + " "
-                    : tab === 3
-                      ? "B." + i + " "
-                      : ""}
                   {name}
                 </option>
               ))}
@@ -219,9 +214,12 @@ export default function Calculator() {
             />
             {part === 2 && (
               <p>
-                Grafik mengikuti Shiny dan mencakup semua metode yang tersedia.
-                Nilainya adalah rata-rata geometrik galat pemotongan dengan
-                batas bawah 10⁻¹⁵. Tabel A.9 mengutamakan metode beda hingga.
+                Setiap batang menunjukkan rata-rata geometrik galat pemotongan
+                dari 1 hingga {v.x.length - 1} suku. Untuk menghitung logaritma,
+                galat di bawah 10⁻¹⁵ dibatasi pada 10⁻¹⁵.{" "}
+                {v.sama[0]
+                  ? "Grafik mencakup semua metode yang berlaku. Tabel Galat hanya membandingkan metode beda hingga. Newton Umum mengikuti Newton Maju, sedangkan jumlah sebagian suku Lagrange bergantung pada urutan titik."
+                  : "Untuk jarak x yang tidak seragam, grafik dan tabel Galat membandingkan Newton Umum dan Lagrange."}
               </p>
             )}
           </>

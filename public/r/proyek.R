@@ -5,7 +5,7 @@
 ##   Departemen Statistika - FSM - Universitas Diponegoro - 2026              ##
 ##                                                                            ##
 ##   Cara menjalankan : buka file ini di RStudio, lalu tekan Ctrl+Shift+S     ##
-##                      (Source) atau jalankan  source("Proyek_Metode_Numerik.R")
+##                      (Source) atau jalankan  source("proyek.R")
 ##   Paket tambahan   : TIDAK ADA (hanya R dasar / base R)                    ##
 ##                                                                            ##
 ################################################################################
@@ -15,13 +15,13 @@ rm(list = ls())
 # ============================================================================ #
 #  0. PENGATURAN  (silakan ubah bagian ini sesuai data kelompok Anda)          #
 # ============================================================================ #
-KELOMPOK <- c("Nama Ketua ................. NIM ..............",
-              "Nama Anggota 2 ............. NIM ..............",
-              "Nama Anggota 3 ............. NIM ..............",
-              "Nama Anggota 4 ............. NIM ..............",
-              "Nama Anggota 5 ............. NIM ..............",
-              "Nama Anggota 6 ............. NIM ..............")
-KELAS          <- "A/B/C/D/E"      # isi kelas Anda
+KELOMPOK <- c("Sam Alinskie",
+              "Nadhif Nuril Fajrin",
+              "Virziankha Merdeka Darwanto",
+              "Nabilatuz Zahra",
+              "Muhammad Farhan Fauzul Adzim")
+KELAS <- "B"
+DOSEN <- "Dr. Abdul Hoyyi, S.Si., M.Si."
 PAKAI_UNICODE  <- TRUE             # TRUE = garis tabel menyambung mulus tanpa celah
 DESIMAL        <- 6                # jumlah desimal hasil perhitungan
 LEBAR          <- 90               # lebar bingkai tabel & garis laporan
@@ -460,7 +460,7 @@ buat_grafik <- function(panel = 1:6) {      # panel = nomor grafik (1-6); defaul
   tk   <- seq(ceiling(lo), floor(hi))
   wb   <- c("#1F4E79", "#EF6C00")
   plot(NA, xlim = c(0.4, nr + 0.6), ylim = c(lo, hi), axes = FALSE, xlab = "",
-       ylab = "Rata-rata galat pemotongan (skala log)", main = "4. Perbandingan Galat Tiap Metode")
+       ylab = "Rata-rata geometrik galat pemotongan (skala log)", main = "4. Perbandingan Galat Tiap Metode")
   abline(h = tk, col = "grey90")
   for (g in seq_along(titik)) {
     xm <- 1:nr + c(-0.2, 0.2)[g]
@@ -539,7 +539,8 @@ tampilkan_hasil <- function() {
   garis(K$H)
   cat0(pad("TUGAS PROYEK  -  METODE NUMERIK", LEBAR, "tengah"))
   cat0(pad("Implementasi Interpolasi dan Diferensiasi Numerik Menggunakan R", LEBAR, "tengah"))
-  cat0(pad(paste0("Kelas ", KELAS), LEBAR, "tengah"))
+  cat0(pad(paste0("Kelompok 4 · Kelas Statistika ", KELAS), LEBAR, "tengah"))
+  cat0(pad(paste0("Dosen pengampu: ", DOSEN), LEBAR, "tengah"))
   garis(K$H)
   cat0("  Disusun oleh :")
   for (i in seq_along(KELOMPOK)) cat0("    ", i, ". ", KELOMPOK[i])
@@ -658,6 +659,7 @@ tampilkan_hasil <- function() {
   cetak_tabel(m, rata = c("kiri", "kanan", "kanan"))
   para(paste0("Ketujuh metode memakai polinom yang sama, sehingga galat totalnya sama. Perbedaan baru terlihat pada ",
               "galat pemotongan, yaitu selisih terhadap hasil akhir bila deret dihentikan setelah k suku."))
+  para("Tabel galat pemotongan membandingkan lima metode beda hingga. Grafik 4 memuat ketujuh metode dan memakai rata-rata geometrik galat dari satu hingga empat suku, dengan batas bawah 10^-15.")
   cat0("  Galat pemotongan (tanda * = terkecil pada kolom tersebut):")
   for (xv in titik) {
     g     <- galat_pemotongan(xv)

@@ -44,8 +44,8 @@ React 19 + TypeScript + Vite, KaTeX, WebR (dimuat dari CDN saat menekan "Hitung"
 
 ## Keputusan penting (jangan dibatalkan tanpa alasan)
 
-1. **`public/r/proyek.R` adalah file revisi teman, disalin apa adanya.** Pemilik proyek menegaskan file itu tidak boleh diubah. Website yang menyesuaikan, bukan sebaliknya.
-2. `public/r/app.R` adalah salinan persis app (4).R. Setelah revisi, jalankan `Rscript tests/reference.R`. Skrip ini sudah diperbaiki dan hanya menghasilkan hitung.R, src/contoh.txt dan src/results.json. Grafik dan isi perhitungan hasil.txt tetap dari proyek.R. Sampul TXT sudah disesuaikan secara manual.
+1. `public/r/proyek.R` adalah salinan untuk publik dari skrip kelompok. Revisi 20 Desember menyelaraskan identitas, judul grafik dan penjelasan galat tanpa mengganti rumus. Sumber asli ada di riwayat Git d1ed569.
+2. `public/r/app.R` identik dengan SHINY_METNUM_KELOMPOK_4.R. Setelah revisi jalankan `Rscript tests/reference.R` untuk menghasilkan hitung.R, src/contoh.txt dan src/results.json. Gunakan `Rscript tests/exports.R` untuk menghasilkan ulang hasil.txt dan grafik dari proyek.R.
 3. Panel "Galat pemotongan" di Analisis hanya memuat 5 metode (tanpa Lagrange dan Newton Umum), mengikuti tabel A.9 di R. Alasan: jumlah sebagian suku Lagrange bukan polinom berderajat lebih rendah, dan Newton Umum identik dengan Newton Maju.
 4. Semua efek gerak harus tetap mati pada `prefers-reduced-motion: reduce`. Efek pointer hanya untuk `(hover: hover) and (pointer: fine)`.
 5. `main` di-remount tiap ganti halaman (`key={i}`). Hook di `Cinema.tsx` bergantung pada `page`, jadi pasang ulang efek saat halaman berganti.
@@ -53,8 +53,8 @@ React 19 + TypeScript + Vite, KaTeX, WebR (dimuat dari CDN saat menekan "Hitung"
 ## Yang belum selesai
 
 - [x] Kelompok 4, Statistika B, Dr. Abdul Hoyyi, S.Si., M.Si. sudah tercantum di halaman Tentang dan hasil.txt.
-- [ ] `KELOMPOK` di `public/r/proyek.R` masih placeholder "Nama Ketua .... NIM ....". Minta teman memperbaikinya, lalu salin ulang file dan regenerasi `hasil.txt` serta grafik (`Rscript proyek.R` di folder bersih, hasilnya ke `Grafik_Output/`).
-- [ ] Catatan di `proyek.R` revisi (belum dibenahi, itu hak pemilik file): Grafik 4 ikut menyertakan Lagrange dan Newton Umum padahal tabel A.9 tidak; label sumbunya sebenarnya rata-rata geometrik; header menyebut nama file yang berbeda.
+- [x] Nama pada web, skrip publik dan hasil.txt mengikuti urutan di sampul laporan.
+- [x] Grafik 4 membandingkan tujuh metode dengan rata-rata geometrik. Tabel galat pemotongan A.9 membandingkan lima metode.
 - [ ] Belum diuji di perangkat sungguhan: tilt, magnetik, dan efek kata pada kursor asli; tampilan HP asli; performa 60 FPS pada laptop biasa.
 - [ ] Belum ada: halaman `og:image`/favicon besar untuk pratinjau tautan, sitemap.
 - [ ] Gagasan lanjutan: reveal judul per baris di Lessons/Lab, efek bloom pada permukaan 3D, tombol ekspor laporan PDF/A4 sesuai ketentuan tugas (cover contoh ada di PDF penugasan).
